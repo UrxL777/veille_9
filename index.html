@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Creation d'Agent IA — Veille Technologique</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f4f4f4;
+      color: #111;
+    }
+
+    nav {
+      background: #fff;
+      border-bottom: 1px solid #e0e0e0;
+      padding: 18px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-title { font-size: 14px; font-weight: 700; color: #111; }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a {
+      font-size: 13px; font-weight: 500;
+      color: #666; text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #2563eb; }
+
+    .hero {
+      background: #111;
+      color: #fff;
+      text-align: center;
+      padding: 90px 40px;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(37,99,235,0.2);
+      color: #60a5fa;
+      font-size: 12px; font-weight: 600;
+      padding: 5px 14px; border-radius: 20px;
+      margin-bottom: 20px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .hero h1 span { color: #3b82f6; }
+    .hero p {
+      font-size: 16px;
+      color: #999;
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.75;
+    }
+
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 60px 24px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #e0e0e0;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 22px 28px;
+      border-bottom: 1px solid #f0f0f0;
+      background: #fafafa;
+    }
+    .card-num {
+      background: #2563eb;
+      color: #fff;
+      font-size: 13px; font-weight: 700;
+      width: 30px; height: 30px;
+      border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .card-header h2 { font-size: 17px; font-weight: 700; }
+
+    .card-body { padding: 28px; }
+    .card-body p {
+      font-size: 15px;
+      color: #444;
+      line-height: 1.85;
+      margin-bottom: 14px;
+    }
+    .card-body p:last-child { margin-bottom: 0; }
+    .card-body strong { color: #111; font-weight: 600; }
+
+    .highlight {
+      background: #eff6ff;
+      border-left: 3px solid #2563eb;
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin: 20px 0;
+      font-size: 14px;
+      color: #1d4ed8;
+      line-height: 1.75;
+    }
+
+    .liste { list-style: none; display: flex; flex-direction: column; gap: 12px; margin: 14px 0; }
+    .liste li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 14px;
+      color: #444;
+      line-height: 1.75;
+    }
+    .liste li::before {
+      content: "—";
+      color: #2563eb;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .outils-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .outil-item {
+      background: #fafafa;
+      border: 1px solid #e0e0e0;
+      border-radius: 10px;
+      padding: 16px 20px;
+    }
+    .outil-item .outil-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 6px;
+    }
+    .outil-item .outil-desc {
+      font-size: 13px;
+      color: #555;
+      line-height: 1.7;
+    }
+
+    .projets-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .projet-box {
+      border: 1px solid #e0e0e0;
+      border-radius: 12px;
+      padding: 22px;
+      background: #fafafa;
+      transition: border-color 0.2s;
+    }
+    .projet-box:hover { border-color: #2563eb; }
+    .projet-title {
+      font-size: 14px; font-weight: 700;
+      color: #111; margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #ebebeb;
+    }
+    .projet-desc { font-size: 13px; color: #555; line-height: 1.7; }
+
+    footer {
+      background: #111;
+      color: #555;
+      text-align: center;
+      padding: 28px;
+      font-size: 13px;
+    }
+    footer span { color: #3b82f6; }
+
+    @media (max-width: 640px) {
+      nav { padding: 16px 20px; }
+      .nav-links { display: none; }
+      .hero { padding: 60px 20px; }
+      .card-body { padding: 20px; }
+      .projets-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-title">Veille Technologique 2025</div>
+  <ul class="nav-links">
+    <li><a href="#definition">Definition</a></li>
+    <li><a href="#creer">Comment creer</a></li>
+    <li><a href="#importance">Importance</a></li>
+    <li><a href="#projets">Projets</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">Veille Technologique — 2025</div>
+  <h1>Creation d'<span>Agent IA</span></h1>
+  <p>Decouvrez ce que sont les agents IA, comment les creer, pourquoi ils sont importants et des projets concrets pour les utiliser.</p>
+</div>
+
+<main>
+
+  <div class="card" id="definition">
+    <div class="card-header">
+      <div class="card-num">01</div>
+      <h2>Qu'est-ce qu'un Agent IA ?</h2>
+    </div>
+    <div class="card-body">
+      <p>
+        Un <strong>agent IA</strong> est un programme informatique capable de percevoir son environnement, de reflechir et de prendre des decisions de facon autonome pour atteindre un objectif precis, sans avoir besoin qu'un humain intervienne a chaque etape.
+      </p>
+      <p>
+        Pour mieux comprendre, imaginez un <strong>assistant intelligent</strong> a qui vous donnez une mission : "Recherche les dernieres nouvelles sur l'IA en Afrique et fais-moi un resume." L'agent va lui-meme chercher les informations, les analyser et vous produire le resume, tout seul.
+      </p>
+      <div class="highlight">
+        En resume : un agent IA, c'est comme un employe virtuel tres intelligent. Vous lui donnez un objectif, il s'organise et l'atteint tout seul en utilisant les outils a sa disposition.
+      </div>
+      <p>On distingue deux grands types d'agents :</p>
+      <ul class="liste">
+        <li><span><strong>Agent reactif :</strong> il reagit directement aux evenements en temps reel, comme un chatbot qui repond immediatement a vos questions.</span></li>
+        <li><span><strong>Agent deliberatif :</strong> il analyse, planifie et reflechit avant d'agir. Par exemple, un agent qui gere votre calendrier en optimisant vos reunions selon vos priorites.</span></li>
+      </ul>
+      <p style="margin-top: 14px;">
+        La grande difference entre un agent IA et un simple chatbot, c'est la <strong>memoire, la planification et les outils</strong>. Un chatbot repond a une question. Un agent IA, lui, peut enchainer plusieurs actions pour accomplir une tache complete de bout en bout.
+      </p>
+    </div>
+  </div>
+
+  <div class="card" id="creer">
+    <div class="card-header">
+      <div class="card-num">02</div>
+      <h2>Comment creer un Agent IA ?</h2>
+    </div>
+    <div class="card-body">
+      <p>
+        Creer un agent IA peut sembler complique, mais en suivant les bonnes etapes et en utilisant les bons outils, c'est tout a fait accessible. Voici les etapes essentielles a suivre :
+      </p>
+      <ul class="liste">
+        <li><span><strong>Etape 1 — Definir l'objectif :</strong> Avant tout, il faut savoir ce que votre agent doit faire. Est-ce qu'il doit repondre a des questions, gerer des emails, analyser des donnees ? Un objectif clair donne un agent efficace.</span></li>
+        <li><span><strong>Etape 2 — Choisir le modele de langage :</strong> C'est le cerveau de votre agent. Les plus connus sont GPT-4 (OpenAI), Claude (Anthropic) et Gemini (Google). Ce sont eux qui permettent a l'agent de comprendre et de raisonner.</span></li>
+        <li><span><strong>Etape 3 — Connecter des outils :</strong> Un agent seul ne fait pas grand chose. Il faut lui donner des outils : acces a internet, calculatrice, base de donnees, envoi d'emails. Ces outils lui permettent d'agir concretement.</span></li>
+        <li><span><strong>Etape 4 — Configurer la memoire :</strong> Pour que l'agent se souvienne de ce qui a ete dit ou fait, on lui ajoute une memoire. Soit a court terme pour la conversation en cours, soit a long terme via une base de donnees.</span></li>
+        <li><span><strong>Etape 5 — Tester et ameliorer :</strong> On teste l'agent avec de vrais scenarios, on observe ses erreurs et on l'ameliore. Un bon agent se construit en plusieurs cycles d'amelioration.</span></li>
+      </ul>
+      <div class="highlight">
+        Bonne nouvelle : des frameworks comme LangChain ou CrewAI s'occupent de la partie technique difficile. Vous n'avez qu'a assembler les pieces comme des blocs Lego.
+      </div>
+      <p>Les principaux outils pour creer un agent IA :</p>
+      <div class="outils-list">
+        <div class="outil-item">
+          <div class="outil-name">LangChain</div>
+          <div class="outil-desc">Le framework le plus populaire. Il permet de connecter un modele de langage a des outils, une memoire et une logique de planification de facon simple et modulaire. Ideal pour debuter.</div>
+        </div>
+        <div class="outil-item">
+          <div class="outil-name">CrewAI</div>
+          <div class="outil-desc">Permet de creer des equipes d'agents qui travaillent ensemble, chacun avec un role defini : chercheur, redacteur, analyste. Tres utile pour les taches complexes qui necessitent plusieurs etapes.</div>
+        </div>
+        <div class="outil-item">
+          <div class="outil-name">AutoGen</div>
+          <div class="outil-desc">Framework developpe par Microsoft. Il permet a plusieurs agents de se parler entre eux et de collaborer pour resoudre des problemes complexes de facon automatique.</div>
+        </div>
+        <div class="outil-item">
+          <div class="outil-name">OpenAI API</div>
+          <div class="outil-desc">Acces direct au modele GPT-4o avec la fonctionnalite Function Calling, qui permet a l'agent d'appeler des fonctions de code automatiquement selon le contexte de la conversation.</div>
+        </div>
+        <div class="outil-item">
+          <div class="outil-name">Flowise</div>
+          <div class="outil-desc">Interface visuelle drag-and-drop pour construire des agents sans ecrire beaucoup de code. On connecte des blocs visuellement pour former la logique de l'agent. Parfait pour les debutants.</div>
+        </div>
+        <div class="outil-item">
+          <div class="outil-name">n8n</div>
+          <div class="outil-desc">Outil d'automatisation no-code avec integration IA. Permet de connecter des centaines d'applications entre elles et d'y ajouter de l'intelligence artificielle sans coder.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="importance">
+    <div class="card-header">
+      <div class="card-num">03</div>
+      <h2>L'importance d'un Agent IA</h2>
+    </div>
+    <div class="card-body">
+      <p>
+        Les agents IA representent une <strong>revolution dans la facon dont nous travaillons</strong>. La ou un humain peut etre fatigue ou limite, un agent IA peut travailler 24h/24, 7j/7, sur plusieurs taches en meme temps, sans erreur de fatigue.
+      </p>
+      <ul class="liste">
+        <li><span><strong>Gain de temps :</strong> Des taches qui prenaient des heures a un humain, comme la recherche, la redaction ou l'analyse de donnees, peuvent etre realisees en quelques minutes par un agent IA.</span></li>
+        <li><span><strong>Automatisation des taches repetitives :</strong> Repondre a des emails, trier des documents, mettre a jour une base de donnees... Ces taches peuvent etre entierement deleguees a un agent IA, reduisant les erreurs humaines.</span></li>
+        <li><span><strong>Accessibilite pour tous :</strong> Grace aux agents IA, une petite entreprise a Abidjan peut avoir acces aux memes capacites qu'une grande multinationale. Un agent peut jouer le role d'un assistant, d'un analyste ou d'un developpeur.</span></li>
+        <li><span><strong>Personnalisation a grande echelle :</strong> Un agent peut interagir avec des milliers de clients en meme temps, en adaptant sa reponse a chaque personne individuellement.</span></li>
+        <li><span><strong>Prise de decision plus rapide :</strong> En analysant des donnees en temps reel, un agent peut alerter et recommander des actions immediatement, la ou un humain aurait besoin de plusieurs heures d'analyse.</span></li>
+      </ul>
+      <div class="highlight">
+        Selon les experts, d'ici 2030, le marche des agents IA devrait atteindre <strong>47 milliards de dollars</strong>. Les entreprises qui adoptent cette technologie aujourd'hui auront un avantage competitif considerable sur leurs concurrents.
+      </div>
+      <p>
+        En Afrique et particulierement en Cote d'Ivoire, les agents IA peuvent avoir un impact enorme : ameliorer l'acces aux services financiers, automatiser l'agriculture intelligente, optimiser la sante publique ou encore renforcer l'education a distance.
+      </p>
+    </div>
+  </div>
+
+  <div class="card" id="projets">
+    <div class="card-header">
+      <div class="card-num">04</div>
+      <h2>Exemples de projets avec un Agent IA</h2>
+    </div>
+    <div class="card-body">
+      <p>
+        Pour mieux comprendre ce qu'on peut faire avec un agent IA, voici des exemples concrets de projets que vous pouvez realiser, du plus simple au plus avance :
+      </p>
+      <div class="projets-grid">
+        <div class="projet-box">
+          <div class="projet-title">Assistant personnel intelligent</div>
+          <div class="projet-desc">Un agent qui repond a vos questions, gere votre agenda, vous rappelle vos taches et cherche des informations sur internet a votre place. C'est le projet ideal pour debuter.</div>
+        </div>
+        <div class="projet-box">
+          <div class="projet-title">Agent de gestion d'emails</div>
+          <div class="projet-desc">Un agent qui lit automatiquement vos emails, les classe par ordre de priorite, redige des reponses types et vous alerte uniquement pour les messages urgents.</div>
+        </div>
+        <div class="projet-box">
+          <div class="projet-title">Agent analyste de donnees</div>
+          <div class="projet-desc">Donnez-lui un fichier Excel ou CSV et il analyse les donnees, genere des graphiques, identifie les tendances et vous produit un rapport complet en quelques secondes.</div>
+        </div>
+        <div class="projet-box">
+          <div class="projet-title">Agent service client</div>
+          <div class="projet-desc">Un agent qui gere les questions des clients d'une boutique en ligne 24h/24 : suivi de commande, remboursements, recommandations de produits.</div>
+        </div>
+        <div class="projet-box">
+          <div class="projet-title">Agent de veille technologique</div>
+          <div class="projet-desc">Un agent qui surveille chaque matin les dernieres actualites dans un domaine choisi, les resume et vous envoie un rapport quotidien par email ou WhatsApp.</div>
+        </div>
+        <div class="projet-box">
+          <div class="projet-title">Agent tuteur educatif</div>
+          <div class="projet-desc">Un agent capable d'expliquer des cours, de poser des questions a l'eleve, de corriger ses exercices et d'adapter son niveau de difficulte selon les reponses.</div>
+        </div>
+      </div>
+      <div class="highlight" style="margin-top: 24px;">
+        Pour commencer, le projet le plus simple est l'<strong>assistant personnel intelligent</strong>. Il vous faut Python, LangChain et une cle API OpenAI. En quelques heures, vous avez un agent fonctionnel.
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  Veille Technologique — <span>Creation d'Agent IA</span> — Simplon Cote d'Ivoire — 2025
+</footer>
+
+</body>
+</html>
